@@ -221,8 +221,12 @@ ob_start();
         }
         .total-section .grand-total {
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
             border-top: 2px solid #000;
+        }
+        .total-section .grand-total td {
+            font-size: 13px;
+            font-weight: bold;
         }
         .footer {
             margin-top: 50px;
@@ -392,16 +396,21 @@ ob_start();
                     <td class="text-right">Rp <?php echo number_format($dp_total, 0, ',', '.'); ?></td>
                 </tr>
                 <?php
-                    // Diskon dibuat lebih besar dan merah (bila ada) supaya mudah terlihat
-                    $diskon_style = $discount_amount > 0 ? ' style="color: #c00000; font-size: 13px; font-weight: bold;"' : '';
+                    // Diskon dan Total Bayar pakai ukuran font yang sama (13px).
+                    // Diskon tetap merah bila ada nilainya, Total Bayar tetap hitam.
+                    $highlight_font_size = '13px';
+                    $diskon_style = $discount_amount > 0
+                        ? ' style="color: #c00000; font-size: ' . $highlight_font_size . '; font-weight: bold;"'
+                        : '';
+                    $total_bayar_style = ' style="font-size: ' . $highlight_font_size . '; font-weight: bold;"';
                 ?>
                 <tr>
                     <td<?php echo $diskon_style; ?>><strong>Diskon:</strong></td>
                     <td class="text-right"<?php echo $diskon_style; ?>>Rp <?php echo number_format($discount_amount, 0, ',', '.'); ?></td>
                 </tr>
                 <tr class="grand-total">
-                    <td><strong>Total Bayar:</strong></td>
-                    <td class="text-right"><strong>Rp <?php echo number_format($total_bayar, 0, ',', '.'); ?></strong></td>
+                    <td<?php echo $total_bayar_style; ?>><strong>Total Bayar:</strong></td>
+                    <td class="text-right"<?php echo $total_bayar_style; ?>><strong>Rp <?php echo number_format($total_bayar, 0, ',', '.'); ?></strong></td>
                 </tr>
             </table>
         </div>
